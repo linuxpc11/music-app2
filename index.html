@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Music & Radio Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Music & Radio Player</h1>
+
+<!-- Modus Auswahl -->
+<div class="mode-select">
+    <button onclick="setMode('music')">Eigene Musik</button>
+    <button onclick="setMode('radio')">Online Radio</button>
+</div>
+
+<!-- Musik Auswahl -->
+<div id="music-section" class="section">
+    <h2>Eigene Musik abspielen</h2>
+    <input type="file" id="musicFile" accept="audio/*">
+</div>
+
+<!-- Radio Auswahl -->
+<div id="radio-section" class="section" style="display:none;">
+    <h2>Online Radio</h2>
+
+    <select id="radioList">
+        <option value="">-- Sender auswählen --</option>
+
+        <!-- Baden-Württemberg -->
+        <optgroup label="Baden-Württemberg">
+            <option value="https://liveradio.swr.de/sw282p3/swr3/play.mp3">SWR3</option>
+            <option value="https://liveradio.swr.de/sw282p3/swr1bw/play.mp3">SWR1 BW</option>
+            <option value="https://liveradio.swr.de/sw282p3/swr4bw/play.mp3">SWR4 BW</option>
+            <option value="https://stream.baden.fm/badenfm.mp3">baden.fm</option>
+            <option value="https://stream.radio-seefunk.de/seefunk.mp3">Radio Seefunk</option>
+        </optgroup>
+
+        <!-- Schweiz -->
+        <optgroup label="Schweiz">
+            <option value="http://stream.srg-ssr.ch/drs3/mp3_128.m3u">SRF 3</option>
+            <option value="http://stream.srg-ssr.ch/drs1/mp3_128.m3u">SRF 1</option>
+            <option value="https://s4.radio.co/s7a78bf9d2/listen">Aktiv Radio</option>
+            <option value="https://listen.countryradio.ch">Country Radio Switzerland</option>
+            <option value="https://passtscho.ice.infomaniak.ch/passtscho.mp3">Radio Passt Scho’</option>
+        </optgroup>
+    </select>
+
+    <button onclick="loadRadio()">Radio starten</button>
+</div>
+
+<!-- Player -->
+<audio id="player" controls></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
